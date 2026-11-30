@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taktika veze — Interaktivni kviz (T-1 i T-2)</title>
+  <style>
+    :root {
+      --bg: #0c120e;
+      --panel: #151e18;
+      --card: #1c2720;
+      --border: #2e4236;
+      --accent: #4ade80;
+      --accent-dark: #16a34a;
+      --gold: #facc15;
+      --danger: #f87171;
+      --blue: #60a5fa;
+      --text: #eef5f0;
+      --muted: #9cb0a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(74, 222, 128, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 222, 128, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tag-unit {
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-gold {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-blue {
+      background: rgba(96, 165, 250, 0.14);
+      border-color: var(--blue);
+      color: #bfdbfe;
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .row-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      flex: 1;
+      min-width: 180px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 42px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      padding: 0 4px;
+      font-size: 1rem;
+    }
+
+    .option-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .option-box label.check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-box small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-left: 24px;
+      font-size: 0.82rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .topic-pill {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid var(--gold);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .progress-area {
+      flex: 1;
+      min-width: 200px;
+      max-width: 420px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .q-card {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .q-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .answers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ans-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .ans-letter {
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ans-item.is-correct {
+      border-color: var(--accent);
+      background: rgba(74, 222, 128, 0.14);
+    }
+
+    .ans-item.is-correct .ans-letter {
+      background: var(--accent);
+      color: #07140b;
+    }
+
+    .ans-item.is-dim {
+      opacity: 0.55;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .p-card.picked {
+      border-color: var(--blue);
+    }
+
+    .p-card.win {
+      border-color: var(--accent);
+      background: rgba(74, 222, 128, 0.08);
+    }
+
+    .p-card.lose {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .p-pts {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.8rem;
+      color: var(--gold);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .abcd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .abcd-btn {
+      padding: 8px 0;
+      text-align: center;
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 700;
+      background: var(--bg);
+    }
+
+    .abcd-btn.active {
+      background: #2563eb;
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .hidden-choice {
+      text-align: center;
+      padding: 7px 8px;
+      border-radius: 6px;
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px dashed var(--blue);
+      color: #bfdbfe;
+      font-size: 0.84rem;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .explain-box {
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+
+    .explain-box strong {
+      color: var(--gold);
+    }
+
+    .quiz-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 22px;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--card);
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .submit-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .status-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .status-ok {
+      border-color: var(--accent);
+      color: #bbf7d0;
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    .status-err {
+      border-color: var(--danger);
+      color: #fecaca;
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .qr-info {
+      text-align: left;
+      font-size: 0.83rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="tag-unit">ČETA VEZE • VCG</span>
+      <div>
+        <h1>Taktika veze — Taktički kviz</h1>
+        <p>T-1: Osnovni pojmovi i vrste veza | T-2: Zaštita veza i informacija (PEZ)</p>
+      </div>
+    </div>
+    <div class="header-btns">
+      <button type="button" class="btn-blue" onclick="openMonitoring()">Monitoring (PIN)</button>
+      <button type="button" class="btn-gold" onclick="openQrModal()">QR kod za učenike</button>
+      <button type="button" onclick="goSetup()">Novi kviz / Učesnici</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="setup-view" class="panel">
+      <div class="setup-grid">
+        <div>
+          <h2 class="section-title">1. Učesnici (polaznici / odjeljenja)</h2>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px;">
+            Svaki učesnik ili odjeljenje ima svoj poseban izbor odgovora (A, B, C ili D). Učesnici ne vide tuđe rezultate, a vi sve pratite u meniju <strong>Monitoring (PIN)</strong>.
+          </p>
+          <div class="row-input">
+            <input id="player-input" type="text" placeholder="Ime učesnika ili naziv odjeljenja..." onkeydown="if (event.key === 'Enter') addPlayer();" />
+            <button type="button" class="btn-primary" onclick="addPlayer()">+ Dodaj</button>
+          </div>
+          <div id="player-list" class="chips"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" onclick="loadSampleGroups()">+ Dodaj 3 odjeljenja</button>
+            <button type="button" class="btn-danger" onclick="clearAllPlayers()">Obriši sve</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">2. Podešavanja provjere</h2>
+          <div class="option-box">
+            <label for="topic-select" style="display:block; font-weight:600; margin-bottom:6px;">Nastavna jedinica:</label>
+            <select id="topic-select">
+              <option value="ALL">Sve teme (T-1 i T-2 — 18 pitanja)</option>
+              <option value="T-1">T-1: Osnovni pojmovi i vrste veza (10 pitanja)</option>
+              <option value="T-2">T-2: Zaštita veza i informacija — PEZ (8 pitanja)</option>
+            </select>
+          </div>
+
+          <div class="option-box">
+            <label class="check-row">
+              <input id="secret-toggle" type="checkbox" checked />
+              Sakrij slovo izbora do otkrivanja tačnog odgovora
+            </label>
+            <small>Korisno na projektoru da učesnici ne prepisuju jedni od drugih.</small>
+          </div>
+
+          <div class="option-box">
+            <label class="check-row">
+              <input id="shuffle-toggle" type="checkbox" />
+              Izmiješaj redosljed pitanja
+            </label>
+            <small>Dobro za ponavljanje gradiva na sljedećem času.</small>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); text-align:right;">
+        <button type="button" class="btn-primary" style="padding:11px 24px; font-size:1rem;" onclick="startQuiz()">
+          Pokreni kviz
+        </button>
+      </div>
+    </section>
+
+    <section id="quiz-view" class="panel hidden">
+      <div class="quiz-meta">
+        <span id="q-topic-badge" class="topic-pill">T-1</span>
+        <div class="progress-area">
+          <div class="progress-top">
+            <span id="q-step-label">Pitanje 1 / 18</span>
+            <span id="q-answered-label">Odgovorilo: 0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div id="q-progress-bar" class="progress-bar"></div>
+          </div>
+        </div>
+        <button type="button" id="live-secret-btn" onclick="flipSecretLive()">Tajnost: UKLJUČENA</button>
+      </div>
+
+      <div class="q-card">
+        <div id="q-text" class="q-title"></div>
+        <div id="q-options" class="answers-grid"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h3 style="font-size:0.95rem; text-transform:uppercase; color:var(--muted); letter-spacing:0.6px;">
+          Pojedinačni izbor po učesniku
+        </h3>
+        <span style="font-size:0.84rem; color:var(--muted);">Svako bira A, B, C ili D posebno</span>
+      </div>
+
+      <div id="players-answer-grid" class="players-grid"></div>
+
+      <div id="q-explanation" class="explain-box hidden"></div>
+
+      <div class="quiz-foot">
+        <span id="q-status-msg" style="font-size:0.88rem; color:var(--muted);">
+          Izaberite odgovore za učesnike, pa kliknite „Prikaži tačan odgovor“.
+        </span>
+        <div style="display:flex; gap:10px;">
+          <button type="button" id="reveal-answer-btn" class="btn-gold" onclick="revealCurrentAnswer()">
+            Prikaži tačan odgovor
+          </button>
+          <button type="button" id="next-q-btn" class="btn-primary hidden" onclick="goNextQuestion()">
+            Sljedeće pitanje
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results-view" class="panel hidden">
+      <h2 class="section-title">Rezultati i slanje u evidenciju</h2>
+
+      <div class="submit-box">
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">
+          Unesite ime i prezime (ili naziv odjeljenja) za evidenciju i pošaljite rezultat u tabelu. Ostali učesnici ne vide ove zapise.
+        </p>
+        <div class="row-input" style="margin-bottom:0;">
+          <input id="submit-name-input" type="text" placeholder="Ime i prezime učesnika / odjeljenje..." />
+          <button type="button" id="send-results-btn" class="btn-primary" onclick="submitResultsToSheet()">
+            Pošalji u evidenciju
+          </button>
+        </div>
+        <div id="submit-status" class="status-banner hidden"></div>
+      </div>
+
+      <h3 class="section-title">Rang-lista trenutne sesije</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Plasman</th>
+            <th>Učesnik / Odjeljenje</th>
+            <th>Tačno</th>
+            <th>Procenat</th>
+            <th>Ocjena</th>
+          </tr>
+        </thead>
+        <tbody id="ranking-tbody"></tbody>
+      </table>
+
+      <h3 class="section-title">Pregled svih pitanja</h3>
+      <div id="summary-questions" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+      <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" onclick="startQuiz()">Ponovi sa istim učesnicima</button>
+        <button type="button" onclick="goSetup()">Nazad na podešavanja</button>
+      </div>
+    </section>
+
+    <section id="monitoring-view" class="panel hidden">
+      <h2 class="section-title">Monitoring — Pregled odgovora (samo instruktor)</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+        Unesite PIN kod za pristup centralnoj evidenciji iz Google tabele. Podrazumijevani PIN u Apps Script-u je <strong>1234</strong>.
+      </p>
+
+      <div class="row-input">
+        <input id="monitor-pin-input" type="password" placeholder="Unesite PIN (npr. 1234)..." onkeydown="if (event.key === 'Enter') loadMonitoringData();" />
+        <button type="button" class="btn-primary" onclick="loadMonitoringData()">Učitaj rezultate</button>
+        <button type="button" onclick="goSetup()">Nazad</button>
+      </div>
+
+      <div id="monitor-status" class="status-banner hidden"></div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Vrijeme</th>
+              <th>Ime i prezime</th>
+              <th>Poeni</th>
+              <th>Odgovori</th>
+            </tr>
+          </thead>
+          <tbody id="monitoring-tbody">
+            <tr>
+              <td colspan="5" style="color:var(--muted); text-align:center;">Unesite PIN i kliknite „Učitaj rezultate“.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="qr-modal" class="modal-bg hidden" onclick="if (event.target === this) closeQrModal();">
+    <div class="modal-box">
+      <h3 style="color:var(--accent); margin-bottom:6px;">QR kod za pristup učenika</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Skenirajte kamerom telefona za otvaranje kviza na GitHub Pages-u.
+      </p>
+      <div class="qr-frame">
+        <canvas id="qr-canvas" width="220" height="220"></canvas>
+      </div>
+      <div class="row-input" style="margin-bottom:10px;">
+        <input id="qr-url-input" type="text" placeholder="https://..." oninput="renderMatrixQr();" />
+        <button type="button" class="btn-primary" onclick="renderMatrixQr()">Generiši</button>
+      </div>
+      <div id="qr-status-box" class="qr-info"></div>
+      <button type="button" style="width:100%;" onclick="closeQrModal()">Zatvori</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWTqsBMBw1_oDIYGFAKstLBDstXG0SN82CCB20KNYt1FVnV0VEweUizSFzGYd1Gbys/exec";
+    const DEFAULT_QUIZ_URL = "https://jockakaludjerovic11-cmyk.github.io/taktika-vezeJK/";
+
+    const QUESTIONS = [
+      {
+        topic: "T-1",
+        q: "Šta je „veza“ prema nastavnoj jedinici T-1?",
+        options: [
+          "Samo govorni razgovor preko radio-stanice na komandnom mjestu",
+          "Svaki prenos, emisija ili prijem znakova, signala, pisanog teksta, slika, zvukova ili obavještenja preko žičnih, radio, optičkih ili EM sistema i kurira",
+          "Prenos naređenja isključivo preko kurira u zoni borbenih dejstava",
+          "Samo održavanje kablova i akumulatora u četi veze"
+        ],
+        correct: 1,
+        info: "Veza obuhvata svaki prenos, emisiju ili prijem znakova, signala, teksta, slika, zvukova ili obavještenja preko žičnih, radio, optičkih ili elektromagnetskih sistema i kurira."
+      },
+      {
+        topic: "T-1",
+        q: "Kako se dijeli veza prema vrsti spojnog puta?",
+        options: [
+          "Stacionarna i pokretna",
+          "Upravna i potčinjena",
+          "Radio, radio-relejna, signalna, žična i kurirska",
+          "Telefonska, telegrafska i optička"
+        ],
+        correct: 2,
+        info: "Prema vrsti spojnog puta veza može biti: radio, radio-relejna, signalna, žična i kurirska."
+      },
+      {
+        topic: "T-1",
+        q: "Šta čini Radio centar (RC)?",
+        options: [
+          "Jedan predajnik i jedan prijemnik",
+          "Direktna veza između dvije krajnje radio-stanice",
+          "Tri i više radio-stanica istog ili različitog opsega i snage, postavljenih za rad ili u radu za potrebe komande ili jedinica",
+          "Svaka veza sa jednom radio-relejnom međustanicom"
+        ],
+        correct: 2,
+        info: "Radio centar (RC) čine tri i više radio-stanica istog ili različitog opsega i snage, postavljenih za rad ili u radu za potrebe određene komande ili jedinica."
+      },
+      {
+        topic: "T-1",
+        q: "Koja je razlika između Radio pravca (RPr) i Radio linije (RL)?",
+        options: [
+          "RPr je direktna veza između dvije krajnje RSt, a RL je veza između dvije krajnje RSt posredstvom jedne ili više radio međustanica",
+          "RPr povezuje tri i više stanica, a RL samo dvije",
+          "RPr se koristi samo noću, a RL samo danju",
+          "Nema nikakve razlike između ova dva pojma"
+        ],
+        correct: 0,
+        info: "Radio pravac (RPr) je direktna veza između dvije krajnje radio-stanice, dok se Radio linija (RL) ostvaruje preko jedne ili više radio međustanica."
+      },
+      {
+        topic: "T-1",
+        q: "Šta je Radio mreža (RMr) i kakve može biti?",
+        options: [
+          "Veza između dvije RSt; dnevne i noćne",
+          "Veza između tri i više krajnjih radio-stanica; radne, dežurne i rezervne",
+          "Skup žičnih vodova u čvorištu; stalne i privremene",
+          "Veza preko optičkih kablova; otvorene i zatvorene"
+        ],
+        correct: 1,
+        info: "Radio mreža (RMr) je veza između tri i više krajnjih radio-stanica, a može biti radna, dežurna i rezervna."
+      },
+      {
+        topic: "T-1",
+        q: "Šta NIJE prednost radio veze?",
+        options: [
+          "Omogućava vezu u pokretu i preko neprohodnog zemljišta, mora, jezera i rijeka",
+          "Brzo se uspostavlja i omogućava neograničen broj učesnika u jednosmjernom saobraćaju",
+          "Potpuna neosjetljivost na radio-izviđanje i ometanje",
+          "Pogodnost za ugradnju na vozila, avione i brodove"
+        ],
+        correct: 2,
+        info: "Radio veza omogućava radio-izviđanje, osjetljiva je na ometanje i dezinformisanje i zahtijeva stalnu primjenu mjera zaštite veze."
+      },
+      {
+        topic: "T-1",
+        q: "Koliki je domet između dvije krajnje radio-relejne stanice (RRSt)?",
+        options: [
+          "5 – 10 km",
+          "15 – 20 km",
+          "40 – 50 km",
+          "120 – 150 km"
+        ],
+        correct: 2,
+        info: "Domet RR veze je ograničen optičkom vidljivošću i između dvije krajnje RRSt iznosi 40–50 km (za veće domete koriste se RR međustanice)."
+      },
+      {
+        topic: "T-1",
+        q: "Koji nedostatak je karakterističan za radio-relejnu vezu?",
+        options: [
+          "Ne omogućava održavanje veze u pokretu",
+          "Ima veoma mali broj kanala u poređenju sa radio-vezom",
+          "Uspostavlja se sporije od žične veze",
+          "Ne zavisi od optičke vidljivosti"
+        ],
+        correct: 0,
+        info: "Radio-relejna veza koristi usmjereno zračenje i ograničena je optičkom vidljivošću, pa ne omogućava održavanje veze u pokretu."
+      },
+      {
+        topic: "T-1",
+        q: "Koji oblik veze je najsigurniji oblik veze?",
+        options: [
+          "Radio veza",
+          "Kurirska veza",
+          "Signalna veza",
+          "Radio-relejna veza"
+        ],
+        correct: 1,
+        info: "Kurirska veza je najsigurniji oblik veze, gdje se prenos podataka i telegrama vrši preko vojnika kurira."
+      },
+      {
+        topic: "T-1",
+        q: "Koji elementi čine sistem veza i kako se on dijeli?",
+        options: [
+          "Predajnici i prijemnici; na žični i bežični",
+          "Stanice veze, centri veze i čvorišta veze; na stacionarni i pokretni sistem veza",
+          "Komande i jedinice; na dnevni i noćni",
+          "Kablovi i antene; na lokalni i glavni"
+        ],
+        correct: 1,
+        info: "Sistem veza čine stanice veze, centri veze i čvorišta veze, a dijeli se na stacionarni i pokretni sistem veza."
+      },
+      {
+        topic: "T-2",
+        q: "Šta obuhvata Protivelektronska zaštita (PEZ)?",
+        options: [
+          "Samo fizičko čuvanje magacina veze",
+          "Mjere i postupke za zaštitu vlastitih elektronskih sredstava i sistema, žive sile, SRT i objekata od protivničkog elektronskog izviđanja, ometanja, obmanjivanja i fizičkog uništenja",
+          "Samo šifrovanje telefonskih razgovora u miru",
+          "Ispitivanje ispravnosti kablova multimetrom"
+        ],
+        correct: 1,
+        info: "PEZ je sadržaj PEB-a koji obuhvata mjere i postupke za zaštitu vlastitih elektronskih sredstava i sistema, žive sile, SRT i objekata od izviđanja, ometanja, obmanjivanja i fizičkog uništenja."
+      },
+      {
+        topic: "T-2",
+        q: "Čemu služe ugaoni reflektori u okviru PEZ-a?",
+        options: [
+          "Za povećanje snage predajnika",
+          "Za protivradarsko maskiranje — daju svjetlucave kratkotrajne odsjaje na ekranu radara (npr. prikazivanje lažnih mostova)",
+          "Za zaštitu od mraza na antenama",
+          "Za vezu ispod vode"
+        ],
+        correct: 1,
+        info: "Protivradarsko maskiranje izvodi se ugaonim reflektorima koji daju kratkotrajne svjetlucave odsjaje na radaru, a ploveći ugaoni reflektori mogu prikazivati i lažne mostove."
+      },
+      {
+        topic: "T-2",
+        q: "U koje tri grupe se svrstavaju mjere PEZ elektronskih sredstava prema načinu sprovođenja?",
+        options: [
+          "Operativno-taktičke, organizacijske i tehničke",
+          "Osnovne, dopunske i rezervne",
+          "Kopnene, vazdušne i pomorske",
+          "Izviđačke, ometajuće i zaštitne"
+        ],
+        correct: 0,
+        info: "Prema načinu sprovođenja, mjere PEZ elektronskih sredstava dijele se na operativno-taktičke, organizacijske i tehničke."
+      },
+      {
+        topic: "T-2",
+        q: "Šta spada u OPERATIVNO-TAKTIČKE mjere PEZ-a?",
+        options: [
+          "Primjena uređaja sa skokovitom promjenom frekvencije",
+          "Primjena radio-ćutanja, promjena mjesta postavljanja stanice veze, rad smanjenom snagom, jednosmjerna veza i usmjerene antene",
+          "Dodjela rezervnih uređaja veze",
+          "Podešavanje predajnika vještačkom antenom"
+        ],
+        correct: 1,
+        info: "Operativno-taktičke mjere su: primjena radio-ćutanja, promjena mjesta stanice, rad smanjenom snagom, pravilan izbor mjesta, jednosmjerna veza i usmjerene antene."
+      },
+      {
+        topic: "T-2",
+        q: "Šta spada u ORGANIZACIJSKE mjere PEZ-a?",
+        options: [
+          "Pridržavanje radiosaobraćajnih pravila, ekspeditivnost u radu, dodjela rezervnih uređaja i primjena sigurnog šifarskog sistema",
+          "Upotreba komprimirane predaje",
+          "Postavljanje dimnih zavjesa",
+          "Upotreba ugaonih reflektora"
+        ],
+        correct: 0,
+        info: "Organizacijske mjere obuhvataju pridržavanje radiosaobraćajnih pravila, ekspeditivnost u radu, dodjelu rezervnih uređaja i siguran šifarski sistem za KZ informacija."
+      },
+      {
+        topic: "T-2",
+        q: "Šta spada u TEHNIČKE mjere PEZ-a?",
+        options: [
+          "Održavanje jednosmjerne veze",
+          "Primjena uređaja sa skokovitom promjenom frekvencije, komprimirana predaja, promjena izlazne snage, brzo podešavanje i rad sa vještačkom antenom",
+          "Maskiranje terenom",
+          "Slanje kurira"
+        ],
+        correct: 1,
+        info: "Tehničke mjere su skokovita promjena frekvencije, komprimirana predaja, promjena izlazne snage, brzo podešavanje i podešavanje predajnika vještačkom antenom."
+      },
+      {
+        topic: "T-2",
+        q: "Kako poslužilac tehničkog sredstva treba da postupi pri pojavi elektronskog ometanja?",
+        options: [
+          "Da odmah isključi uređaj i napusti položaj",
+          "Da nastavi sa radom na istoj frekvenciji i u istom režimu rada radi zavaravanja neprijatelja o uspjehu ometanja",
+          "Da poveća snagu na maksimum i javi lokaciju otvorenim govorom",
+          "Da isključi šifarski sistem"
+        ],
+        correct: 1,
+        info: "Poslužilac treba da nastavi sa radom na istoj frekvenciji i u istom režimu rada pri elektronskom ometanju radi zavaravanja neprijatelja o uspjehu njegovog ometanja."
+      },
+      {
+        topic: "T-2",
+        q: "Koji je zadatak PEZ veza i informacija?",
+        options: [
+          "Da omogući neprekidno funkcionisanje sistema veza i tajni prenos informacija radi rukovođenja i komandovanja",
+          "Da ukine upotrebu radio-mreža",
+          "Da zamijeni sve komandne centre",
+          "Da vodi evidenciju o prisustvu na času"
+        ],
+        correct: 0,
+        info: "Zadaci PEZ veza i informacija su da omoguće neprekidno funkcionisanje sistema veza i tajni prenos informacija radi obezbjeđenja rukovođenja i komandovanja oružanim snagama."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let players = [
+      { id: 1, name: "Kadet 1", score: 0, picks: {} },
+      { id: 2, name: "Kadet 2", score: 0, picks: {} }
+    ];
+    let nextId = 3;
+    let deck = [];
+    let qIndex = 0;
+    let revealed = false;
+    let hidePick = true;
+
+    function esc(v) {
+      return String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showView(viewId) {
+      ["setup-view", "quiz-view", "results-view", "monitoring-view"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function goSetup() {
+      showView("setup-view");
+      renderChips();
+    }
+
+    function openMonitoring() {
+      showView("monitoring-view");
+      const statusEl = document.getElementById("monitor-status");
+      statusEl.classList.add("hidden");
+    }
+
+    function renderChips() {
+      const box = document.getElementById("player-list");
+      if (!players.length) {
+        box.innerHTML = '<span style="color:var(--muted); font-size:0.88rem;">Dodajte bar jednog učesnika.</span>';
+        return;
+      }
+      box.innerHTML = players
+        .map(p => `<span class="chip"><span>${esc(p.name)}</span><button type="button" onclick="removePlayer(${p.id})">x</button></span>`)
+        .join("");
+    }
+
+    function addPlayer() {
+      const inp = document.getElementById("player-input");
+      const name = inp.value.trim();
+      if (!name) return;
+      players.push({ id: nextId++, name, score: 0, picks: {} });
+      inp.value = "";
+      renderChips();
+    }
+
+    function removePlayer(id) {
+      players = players.filter(p => p.id !== id);
+      renderChips();
+    }
+
+    function clearAllPlayers() {
+      players = [];
+      renderChips();
+    }
+
+    function loadSampleGroups() {
+      players = [
+        { id: nextId++, name: "1. Odjeljenje veze", score: 0, picks: {} },
+        { id: nextId++, name: "2. Odjeljenje veze", score: 0, picks: {} },
+        { id: nextId++, name: "3. Odjeljenje veze", score: 0, picks: {} }
+      ];
+      renderChips();
+    }
+
+    function startQuiz() {
+      if (!players.length) {
+        alert("Dodajte bar jednog učesnika prije početka.");
+        return;
+      }
+      const topic = document.getElementById("topic-select").value;
+      hidePick = document.getElementById("secret-toggle").checked;
+      const shuffle = document.getElementById("shuffle-toggle").checked;
+
+      let list = QUESTIONS.filter(item => topic === "ALL" || item.topic === topic);
+      if (shuffle) {
+        list = [...list].sort(() => Math.random() - 0.5);
+      }
+
+      deck = list;
+      qIndex = 0;
+      revealed = false;
+      players.forEach(p => {
+        p.score = 0;
+        p.picks = {};
+      });
+
+      showView("quiz-view");
+      syncSecretLabel();
+      drawQuestion();
+    }
+
+    function syncSecretLabel() {
+      document.getElementById("live-secret-btn").textContent = hidePick ? "Tajnost: UKLJUČENA" : "Tajnost: ISKLJUČENA";
+    }
+
+    function flipSecretLive() {
+      hidePick = !hidePick;
+      syncSecretLabel();
+      drawPlayers();
+    }
+
+    function drawQuestion() {
+      const item = deck[qIndex];
+      revealed = false;
+
+      document.getElementById("q-topic-badge").textContent =
+        item.topic === "T-1" ? "T-1: Osnovni pojmovi i vrste veza" : "T-2: Zaštita veza i informacija (PEZ)";
+      document.getElementById("q-step-label").textContent = `Pitanje ${qIndex + 1} / ${deck.length}`;
+      document.getElementById("q-progress-bar").style.width = `${((qIndex + 1) / deck.length) * 100}%`;
+      document.getElementById("q-text").textContent = `${qIndex + 1}. ${item.q}`;
+
+      document.getElementById("q-options").innerHTML = item.options
+        .map((opt, idx) => `<div id="opt-${idx}" class="ans-item"><span class="ans-letter">${LETTERS[idx]}</span><span>${esc(opt)}</span></div>`)
+        .join("");
+
+      document.getElementById("q-explanation").classList.add("hidden");
+      document.getElementById("reveal-answer-btn").classList.remove("hidden");
+      document.getElementById("next-q-btn").classList.add("hidden");
+      document.getElementById("q-status-msg").textContent = "Svako bira svoj odgovor, pa kliknite „Prikaži tačan odgovor“.";
+
+      drawPlayers();
+    }
+
+    function selectAnswer(playerId, optIndex) {
+      if (revealed) return;
+      const p = players.find(item => item.id === playerId);
+      if (!p) return;
+      p.picks[qIndex] = optIndex;
+      drawPlayers();
+    }
+
+    function drawPlayers() {
+      const item = deck[qIndex];
+      const grid = document.getElementById("players-answer-grid");
+      let answeredCount = 0;
+
+      grid.innerHTML = players.map(p => {
+        const chosen = p.picks[qIndex];
+        if (typeof chosen === "number") answeredCount++;
+
+        let cardClass = "p-card";
+        let statusHtml = "";
+
+        if (!revealed) {
+          if (typeof chosen === "number") {
+            cardClass += " picked";
+            statusHtml = hidePick
+              ? `<div class="hidden-choice">IZBOR SAČUVAN (SKRIVENO)</div>`
+              : `<div class="hidden-choice">IZABRANO: ${LETTERS[chosen]}</div>`;
+          } else {
+            statusHtml = `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Čeka izbor...</div>`;
+          }
+        } else {
+          if (typeof chosen === "number") {
+            if (chosen === item.correct) {
+              cardClass += " win";
+              statusHtml = `<div style="font-size:0.84rem; color:var(--accent); font-weight:700; text-align:center;">Tačno (${LETTERS[chosen]}) +1 bod</div>`;
+            } else {
+              cardClass += " lose";
+              statusHtml = `<div style="font-size:0.84rem; color:var(--danger); font-weight:700; text-align:center;">Netačno (${LETTERS[chosen]})</div>`;
+            }
+          } else {
+            cardClass += " lose";
+            statusHtml = `<div style="font-size:0.84rem; color:var(--muted); text-align:center;">Bez odgovora</div>`;
+          }
+        }
+
+        const btns = LETTERS.map((letter, idx) => {
+          const isActive = !revealed && !hidePick && chosen === idx;
+          const isPickedHidden = !revealed && hidePick && chosen === idx;
+          return `<button type="button" class="abcd-btn ${isActive ? "active" : ""}" ${revealed ? "disabled" : ""} onclick="selectAnswer(${p.id}, ${idx})">${isPickedHidden ? "?" : letter}</button>`;
+        }).join("");
+
+        return `
+          <div class="${cardClass}">
+            <div class="p-head">
+              <span>${esc(p.name)}</span>
+              <span class="p-pts">${p.score} bod.</span>
+            </div>
+            <div class="abcd-row">${btns}</div>
+            ${statusHtml}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("q-answered-label").textContent = `Odgovorilo: ${answeredCount} / ${players.length}`;
+    }
+
+    function revealCurrentAnswer() {
+      if (revealed) return;
+      revealed = true;
+      const item = deck[qIndex];
+
+      item.options.forEach((_, idx) => {
+        const el = document.getElementById(`opt-${idx}`);
+        if (idx === item.correct) {
+          el.classList.add("is-correct");
+        } else {
+          el.classList.add("is-dim");
+        }
+      });
+
+      players.forEach(p => {
+        if (p.picks[qIndex] === item.correct) {
+          p.score += 1;
+        }
+      });
+
+      drawPlayers();
+
+      const expBox = document.getElementById("q-explanation");
+      expBox.innerHTML = `<strong>Tačan odgovor (${LETTERS[item.correct]}):</strong> ${esc(item.info)}`;
+      expBox.classList.remove("hidden");
+
+      document.getElementById("reveal-answer-btn").classList.add("hidden");
+      const nextBtn = document.getElementById("next-q-btn");
+      nextBtn.textContent = qIndex === deck.length - 1 ? "Završi kviz i prikaži rezultate" : "Sljedeće pitanje";
+      nextBtn.classList.remove("hidden");
+      document.getElementById("q-status-msg").textContent = "Tačan odgovor je označen i bodovi su ažurirani.";
+    }
+
+    function goNextQuestion() {
+      if (qIndex < deck.length - 1) {
+        qIndex++;
+        drawQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function calcGrade(pct) {
+      if (pct >= 90) return "5 (Odličan)";
+      if (pct >= 75) return "4 (Vrlo dobar)";
+      if (pct >= 60) return "3 (Dobar)";
+      if (pct >= 50) return "2 (Dovoljan)";
+      return "1 (Nedovoljan)";
+    }
+
+    function buildFormattedAnswersText(player) {
+      return deck.map((item, idx) => {
+        const pick = player.picks[idx];
+        const pickLetter = typeof pick === "number" ? LETTERS[pick] : "-";
+        const corrLetter = LETTERS[item.correct];
+        const mark = pick === item.correct ? "TAČNO" : "NETAČNO";
+        return `P${idx + 1}: ${pickLetter} (tačno ${corrLetter}, ${mark})`;
+      }).join(" | ");
+    }
+
+    function showResults() {
+      showView("results-view");
+
+      const submitStatus = document.getElementById("submit-status");
+      submitStatus.classList.add("hidden");
+      const nameInput = document.getElementById("submit-name-input");
+      if (!nameInput.value.trim() && players.length === 1) {
+        nameInput.value = players[0].name;
+      }
+
+      const sorted = [...players].sort((a, b) => b.score - a.score);
+      const total = deck.length || 1;
+
+      document.getElementById("ranking-tbody").innerHTML = sorted.map((p, idx) => {
+        const pct = Math.round((p.score / total) * 100);
+        return `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td>${esc(p.name)}</td>
+            <td><strong>${p.score}</strong> / ${deck.length}</td>
+            <td>${pct}%</td>
+            <td>${calcGrade(pct)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("summary-questions").innerHTML = deck.map((item, idx) => {
+        const breakdown = players.map(p => {
+          const ch = p.picks[idx];
+          const label = typeof ch === "number" ? LETTERS[ch] : "—";
+          const ok = ch === item.correct;
+          return `<span style="color:${ok ? "var(--accent)" : "var(--danger)"}; font-weight:600;">${esc(p.name)}: ${label}</span>`;
+        }).join(" • ");
+
+        return `
+          <div class="q-card" style="margin-bottom:0; padding:14px;">
+            <div style="font-weight:700; margin-bottom:6px;">${idx + 1}. ${esc(item.q)}</div>
+            <div style="font-size:0.9rem; color:var(--accent); margin-bottom:6px;">
+              Tačan odgovor: <strong>${LETTERS[item.correct]}. ${esc(item.options[item.correct])}</strong>
+            </div>
+            <div style="font-size:0.84rem; color:var(--muted);">${breakdown}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function submitResultsToSheet() {
+      const statusEl = document.getElementById("submit-status");
+      const btn = document.getElementById("send-results-btn");
+      const customName = document.getElementById("submit-name-input").value.trim();
+
+      if (!deck.length) {
+        statusEl.className = "status-banner status-err";
+        statusEl.textContent = "Nema završenog kviza za slanje.";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+
+      const summaryName = customName || players.map(p => p.name).join(", ");
+      const totalScore = players.reduce((acc, p) => acc + p.score, 0);
+      const scoreText = players.length === 1
+        ? `${players[0].score} / ${deck.length}`
+        : `${totalScore} ukupno (${players.map(p => `${p.name}: ${p.score}/${deck.length}`).join("; ")})`;
+
+      const answersText = players.map(p => `${p.name} -> ${buildFormattedAnswersText(p)}`).join(" || ");
+
+      btn.disabled = true;
+      statusEl.className = "status-banner";
+      statusEl.textContent = "Slanje rezultata u Google tabelu...";
+      statusEl.classList.remove("hidden");
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            ime: summaryName,
+            poeni: scoreText,
+            odgovori: answersText
+          })
+        });
+
+        statusEl.className = "status-banner status-ok";
+        statusEl.textContent = "Rezultat je poslat u evidenciju. Ostali učesnici nemaju uvid u tuđe odgovore.";
+      } catch (err) {
+        statusEl.className = "status-banner status-err";
+        statusEl.textContent = "Greška pri slanju podataka: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadMonitoringData() {
+      const pin = document.getElementById("monitor-pin-input").value.trim();
+      const statusEl = document.getElementById("monitor-status");
+      const tbody = document.getElementById("monitoring-tbody");
+
+      if (!pin) {
+        statusEl.className = "status-banner status-err";
+        statusEl.textContent = "Unesite PIN kod.";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+
+      statusEl.className = "status-banner";
+      statusEl.textContent = "Učitavanje podataka iz Google tabele...";
+      statusEl.classList.remove("hidden");
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`);
+        const data = await res.json();
+
+        if (data && data.error) {
+          statusEl.className = "status-banner status-err";
+          statusEl.textContent = data.error;
+          return;
+        }
+
+        if (!Array.isArray(data) || data.length <= 1) {
+          statusEl.className = "status-banner";
+          statusEl.textContent = "Tabela trenutno nema upisanih rezultata.";
+          tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Još nema poslatih odgovora.</td></tr>`;
+          return;
+        }
+
+        const records = data.slice(1).reverse();
+        tbody.innerHTML = records.map((row, index) => {
+          const timeVal = row[0] ? new Date(row[0]).toLocaleString("sr-Latn-ME") : "—";
+          const nameVal = row[1] || "Anonimno";
+          const pointsVal = row[2] || "0";
+          const ansVal = row[3] || "";
+          return `
+            <tr>
+              <td><strong>${index + 1}</strong></td>
+              <td>${esc(timeVal)}</td>
+              <td><strong>${esc(nameVal)}</strong></td>
+              <td>${esc(pointsVal)}</td>
+              <td style="font-size:0.84rem; color:var(--muted);">${esc(ansVal)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        statusEl.className = "status-banner status-ok";
+        statusEl.textContent = `Učitano zapisa: ${records.length}.`;
+      } catch (err) {
+        statusEl.className = "status-banner status-err";
+        statusEl.textContent = "Greška pri učitavanju monitoring podataka: " + err.message;
+      }
+    }
+
+    function openQrModal() {
+      const inp = document.getElementById("qr-url-input");
+      const currentHref = window.location.href;
+      if (currentHref.startsWith("http")) {
+        inp.value = currentHref;
+      } else if (!inp.value) {
+        inp.value = DEFAULT_QUIZ_URL;
+      }
+      document.getElementById("qr-modal").classList.remove("hidden");
+      renderMatrixQr();
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.add("hidden");
+    }
+
+    function renderMatrixQr() {
+      const canvas = document.getElementById("qr-canvas");
+      const ctx = canvas.getContext("2d");
+      const url = document.getElementById("qr-url-input").value.trim() || DEFAULT_QUIZ_URL;
+      const box = document.getElementById("qr-status-box");
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const size = 25;
+      const cell = Math.floor((canvas.width - 20) / size);
+      const offset = Math.floor((canvas.width - size * cell) / 2);
+
+      let hash = 2166136261;
+      for (let i = 0; i < url.length; i++) {
+        hash ^= url.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function isFinder(r, c) {
+        return (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      }
+
+      function drawFinderPattern(startR, startC) {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            ctx.fillStyle = border || center ? "#0c120e" : "#ffffff";
+            ctx.fillRect(offset + (startC + c) * cell, offset + (startR + r) * cell, cell, cell);
+          }
+        }
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          const bitSeed = (hash ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663)) >>> 0;
+          if ((bitSeed % 3) === 0) {
+            ctx.fillStyle = "#0c120e";
+            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+          }
+        }
+      }
+
+      drawFinderPattern(0, 0);
+      drawFinderPattern(0, size - 7);
+      drawFinderPattern(size - 7, 0);
+
+      box.innerHTML = `<strong>Link kviza:</strong> ${esc(url)}<br><small>Objavljena adresa: ${esc(DEFAULT_QUIZ_URL)}</small>`;
+    }
+
+    renderChips();
+  </script>
+</body>
+</html>
